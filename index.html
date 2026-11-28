@@ -84,10 +84,40 @@
   .copy:hover{background:#DBEBFF}
   .copy:active{transform:scale(.97)}
   .copy.done{background:var(--green-weak);color:var(--green)}
-  .locked{
-    display:inline-block;background:var(--line-2);color:var(--ink-4);
-    font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;white-space:nowrap;
+
+  /* reservation accordion */
+  .resv-card{padding:0;overflow:hidden}
+  .resv{display:block}
+  .resv > summary{
+    list-style:none;cursor:pointer;padding:16px 18px;
+    display:flex;align-items:center;gap:12px;
+    transition:background .15s ease;
   }
+  .resv > summary::-webkit-details-marker{display:none}
+  .resv > summary::marker{content:""}
+  .resv > summary:hover{background:#FAFBFC}
+  .resv > summary:active{background:#F7F9FA}
+  .resv-main{flex:1;min-width:0}
+  .resv-title{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-0.015em;color:var(--ink);line-height:1.35}
+  .resv-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:3px 0 0;font-size:12.5px;font-weight:600;color:var(--ink-4);line-height:1.4}
+  .resv-sub b{color:var(--green);font-weight:700}
+  .resv-sub .sep{color:var(--line);font-weight:700}
+  .resv-sub .hint-open{display:none}
+  .resv[open] .resv-sub .hint-closed{display:none}
+  .resv[open] .resv-sub .hint-open{display:inline}
+  .resv-chev{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+    background:var(--bg);color:var(--ink-3);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .25s ease,background .15s ease,color .15s ease;
+  }
+  .resv-chev svg{display:block}
+  .resv[open] .resv-chev{transform:rotate(180deg);background:var(--blue-weak);color:var(--blue)}
+  .resv-body{padding:0 18px 18px}
+  .resv-body .card-desc{margin:11px 0 0;padding-top:12px;border-top:1px solid var(--line-2)}
+  .resv-body .slist{margin-top:6px}
+  .resv[open] .resv-body{animation:resvIn .22s ease both}
+  @keyframes resvIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
   /* legend */
   .legend{
@@ -253,6 +283,9 @@
     .legend{margin-left:16px;margin-right:16px}
     footer{margin-left:16px;margin-right:16px}
     .strip{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+    .resv-card{padding:0}
+    .resv > summary{padding-left:16px;padding-right:16px}
+    .resv-body{padding-left:16px;padding-right:16px}
     .top h1{font-size:23px}
     .r .k{flex-basis:52px}
   }
@@ -263,6 +296,7 @@
     body{background:#fff}
     .tabbar{display:none}
     .item,.card{box-shadow:none;border:1px solid #E5E8EB;break-inside:avoid}
+    .resv-body{display:block!important}
   }
 </style>
 </head>
@@ -283,42 +317,50 @@
     </div>
   </header>
 
-  <!-- ===== 예약 정보 ===== -->
-  <section class="card" aria-labelledby="sum-title">
-    <h2 class="card-title" id="sum-title">예약 정보</h2>
-    <p class="card-desc">보안을 위해 예약번호 · 확인번호 · PIN은 비공개로 표시됩니다.</p>
+  <!-- ===== 예약 정보 (접이식) ===== -->
+  <section class="card resv-card" aria-labelledby="sum-title">
+    <details class="resv" id="resv">
+      <summary>
+        <span class="resv-main">
+          <span class="resv-title" id="sum-title" role="heading" aria-level="2">예약 정보</span>
+          <span class="resv-sub"><b>확정 5건</b><span class="sep">·</span><span class="hint-closed">눌러서 확인</span><span class="hint-open">접어 두기</span></span>
+        </span>
+        <span class="resv-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9.5l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </summary>
+      <div class="resv-body">
+        <p class="card-desc">예약번호를 눌러 바로 복사할 수 있어요.</p>
     <ul class="slist">
       <li>
         <div class="stext">
           <span class="slabel">항공 · 티웨이항공 TW 0263 / TW 0264 <span class="badge ok">확정</span></span>
-          <span class="svalue">예약 확정 · 번호 비공개</span>
-          <span class="smeta">마이리얼트립 예약</span>
+          <span class="svalue num">JWQF37</span>
+          <span class="smeta">마이리얼트립 AIR1102627</span>
         </div>
-        <span class="locked">보안상 비공개</span>
+        <button class="copy" type="button" data-copy="JWQF37" aria-label="항공 예약번호 복사">복사</button>
       </li>
       <li>
         <div class="stext">
           <span class="slabel">숙소 ① 호텔 소니아 오타루 · 12/17–18 <span class="badge ok">확정</span></span>
-          <span class="svalue">예약 확정 · 번호 비공개</span>
-          <span class="smeta">현장 결제 ¥16,245</span>
+          <span class="svalue num">6720.147.808</span>
+          <span class="smeta">PIN 3943 · 현장 결제 ¥16,245</span>
         </div>
-        <span class="locked">보안상 비공개</span>
+        <button class="copy" type="button" data-copy="6720.147.808" aria-label="소니아 오타루 예약번호 복사">복사</button>
       </li>
       <li>
         <div class="stext">
           <span class="slabel">숙소 ② 베셀 호텔 캄파나 스스키노 · 12/18–21 <span class="badge ok">확정</span></span>
-          <span class="svalue">예약 확정 · 번호 비공개</span>
-          <span class="smeta">결제 완료</span>
+          <span class="svalue num">K26102906028</span>
+          <span class="smeta">PIN 7396 · 결제 완료</span>
         </div>
-        <span class="locked">보안상 비공개</span>
+        <button class="copy" type="button" data-copy="K26102906028" aria-label="베셀 호텔 확인번호 복사">복사</button>
       </li>
       <li>
         <div class="stext">
           <span class="slabel">식당 · 다이코쿠야 징기스칸 1호점 <span class="badge ok">확정</span></span>
-          <span class="svalue">예약 확정 · 번호 비공개</span>
+          <span class="svalue num">#68525</span>
           <span class="smeta">12/18 19:30 · 2인</span>
         </div>
-        <span class="locked">보안상 비공개</span>
+        <button class="copy" type="button" data-copy="#68525" aria-label="다이코쿠야 예약번호 복사">복사</button>
       </li>
       <li>
         <div class="stext">
@@ -328,6 +370,8 @@
         </div>
       </li>
     </ul>
+      </div>
+    </details>
   </section>
 
   <div class="legend" aria-label="라벨 안내">
@@ -368,8 +412,11 @@
       <h3>인천 → 삿포로 신치토세</h3>
       <p class="sub">티웨이항공 <strong>TW 0263</strong> · 비행 2시간 50분</p>
       <div class="meta">
-        <div class="r"><span class="k">예약번호</span><span class="v">예약 확정 · 번호 비공개</span></div>
-        <div class="r"><span class="k">탑승객</span><span class="v">성인 2명 · 성명 비공개</span></div>
+        <div class="r"><span class="k">예약번호</span><span class="v">
+          <span class="rn"><code>JWQF37</code><button class="copy" type="button" data-copy="JWQF37">복사</button></span>
+          <span class="rn"><code>AIR1102627</code><button class="copy" type="button" data-copy="AIR1102627">복사</button></span>
+        </span></div>
+        <div class="r"><span class="k">탑승객</span><span class="v">LEE/HWANHEE · LEE/JIYUN</span></div>
         <div class="r"><span class="k">체크인</span><span class="v">12/16(수) 10:10 오픈 · 자동 선점 (창가 + 나란히 2석)</span></div>
       </div>
       <div class="actions">
@@ -407,8 +454,11 @@
       <h3>호텔 소니아 오타루 체크인</h3>
       <p class="sub">스탠다드 트윈룸 B · 운하 전망 · 금연 · 조식 포함 · 1박</p>
       <div class="meta">
-        <div class="r"><span class="k">예약번호</span><span class="v">예약 확정 · 번호 비공개</span></div>
-        <div class="r"><span class="k">투숙객</span><span class="v">성인 2명</span></div>
+        <div class="r"><span class="k">예약번호</span><span class="v">
+          <span class="rn"><code>6720.147.808</code><button class="copy" type="button" data-copy="6720.147.808">복사</button></span>
+          <span class="rn"><code>PIN 3943</code><button class="copy" type="button" data-copy="3943">복사</button></span>
+        </span></div>
+        <div class="r"><span class="k">투숙객</span><span class="v">LEE JIYUN · 성인 2명</span></div>
         <div class="r"><span class="k">체크인</span><span class="v">12/17 15:00 – 23:00 · 체크아웃 12/18 11:00까지</span></div>
         <div class="r"><span class="k">결제</span><span class="v">현장 결제 <b>¥16,245</b> (세금 포함)<br>온천세 약 ₩2,536 별도</span></div>
         <div class="r"><span class="k">주소</span><span class="v">1-4-20 Ironai, Otaru 047-0031<br>☎ +81 134 23 2600</span></div>
@@ -495,8 +545,14 @@
       <h3>베셀 호텔 캄파나 스스키노 체크인</h3>
       <p class="sub">스탠다드 트윈룸 · 금연 · 싱글 침대 2개 · 3박</p>
       <div class="meta">
-        <div class="r"><span class="k">확인번호 · 예약번호</span><span class="v">예약 확정 · 번호 비공개</span></div>
-        <div class="r"><span class="k">투숙객</span><span class="v">성인 2명</span></div>
+        <div class="r"><span class="k">확인번호</span><span class="v">
+          <span class="rn"><code>K26102906028</code><button class="copy" type="button" data-copy="K26102906028">복사</button></span>
+          <span class="rn"><code>PIN 7396</code><button class="copy" type="button" data-copy="7396">복사</button></span>
+        </span></div>
+        <div class="r"><span class="k">예약번호</span><span class="v">
+          <span class="rn"><code>1400830307193131</code><button class="copy" type="button" data-copy="1400830307193131">복사</button></span>
+        </span></div>
+        <div class="r"><span class="k">투숙객</span><span class="v">LEE JIYUN · 성인 2명</span></div>
         <div class="r"><span class="k">기간</span><span class="v">12/18 14:00 – 12/21 11:00 이전 체크아웃</span></div>
         <div class="r"><span class="k">결제</span><span class="v"><b>₩989,456 결제 완료</b> (부가세·숙박세 포함)</span></div>
         <div class="r"><span class="k">조식</span><span class="v">12/19 · 12/20 · 12/21 2인 조식 포함</span></div>
@@ -527,8 +583,10 @@
       <h3>다이코쿠야 징기스칸 삿포로 1호점</h3>
       <p class="sub">2인 · 90분 이용 · 예약금 없음</p>
       <div class="meta">
-        <div class="r"><span class="k">예약번호</span><span class="v">예약 확정 · 번호 비공개</span></div>
-        <div class="r"><span class="k">예약자</span><span class="v">성명 비공개</span></div>
+        <div class="r"><span class="k">예약번호</span><span class="v">
+          <span class="rn"><code>#68525</code><button class="copy" type="button" data-copy="#68525">복사</button></span>
+          예약자 HWANHEE LEE
+        </span></div>
         <div class="r"><span class="k">주소</span><span class="v">삿포로 주오구 南4条西2丁目10-6 南4西2ビル 2층</span></div>
         <div class="r"><span class="k">이동</span><span class="v">호텔에서 도보 약 10분 (700m)</span></div>
         <div class="r"><span class="k">결제</span><span class="v">현장 결제 · 2인 약 6 – 8만원 예상</span></div>
@@ -779,7 +837,10 @@
       <h3>신치토세 → 인천 T1</h3>
       <p class="sub">티웨이항공 <strong>TW 0264</strong> · 비행 3시간 30분 · 시차 없음</p>
       <div class="meta">
-        <div class="r"><span class="k">예약번호</span><span class="v">예약 확정 · 번호 비공개</span></div>
+        <div class="r"><span class="k">예약번호</span><span class="v">
+          <span class="rn"><code>JWQF37</code><button class="copy" type="button" data-copy="JWQF37">복사</button></span>
+          <span class="rn"><code>AIR1102627</code><button class="copy" type="button" data-copy="AIR1102627">복사</button></span>
+        </span></div>
         <div class="r"><span class="k">체크인</span><span class="v">12/20(일) 14:30 모바일 체크인 자동 선점</span></div>
       </div>
       <div class="actions">
